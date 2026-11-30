@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102b26">
+    <title>狂飙送餐员 · NoodleForSpeed</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/client.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brand-icon" aria-hidden="true">🍜</span><span>狂飙送餐员</span></div>
+        <div class="connection"><span class="status-dot" id="status-dot"></span><span id="connection" role="status">正在连接</span><span class="separator"></span><span id="people">0 / 8 人</span></div>
+    </header>
+
+    <main id="stage" class="stage">
+        <canvas id="field" aria-label="夜市游戏地图"></canvas>
+        <section class="join panel" id="lobby" aria-labelledby="welcome">
+            <div class="lobby-heading">
+                <h1 id="welcome">狂飙送餐员</h1>
+                <p>拾取食物，给顾客送餐赚金币。叫上同一局域网的朋友一起玩。</p>
+            </div>
+            <form id="join-form">
+                <label for="name">玩家昵称</label>
+                <input id="name" name="name" autocomplete="nickname" maxlength="24" placeholder="可留空">
+                <fieldset>
+                    <legend>角色颜色</legend>
+                    <div class="palette" id="palette"></div>
+                </fieldset>
+                <button class="primary" id="join" type="submit" disabled>进入游戏</button>
+                <p id="notice" class="notice" role="status" hidden></p>
+            </form>
+            <div class="address" id="address-block" hidden>
+                <label for="address">组队地址</label>
+                <div class="address-row">
+                    <input id="address" readonly>
+                    <button id="copy" type="button">复制</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="hud" id="hud" hidden>
+            <div class="round-stats panel">
+                <div><span>金币</span><strong id="score">0</strong></div>
+                <div><span>剩余时间</span><strong id="clock">2:00</strong></div>
+                <div><span>背包</span><div class="bag"><span id="slot-0">·</span><span id="slot-1">·</span></div></div>
+            </div>
+            <section class="scores panel" aria-labelledby="leaderboard">
+                <h2 id="leaderboard">本局排行</h2>
+                <ol id="scores"></ol>
+            </section>
+        </div>
+
+        <div id="touch" class="touch" hidden>
+            <div id="stick" class="stick" aria-label="移动摇杆"><span id="stick-knob"></span></div>
+            <button id="toss" class="toss" type="button">投掷</button>
+        </div>
+
+        <div class="result-shade" id="result-shade" hidden>
+            <section class="panel result" aria-labelledby="result-title">
+                <h2 id="result-title">本局结束</h2>
+                <p id="result-text"></p>
+                <button class="primary" type="button" id="restart">再来一局</button>
+            </section>
+        </div>
+    </main>
+
+    <footer class="controls">
+        <div class="keyboard-hints"><span><kbd>WASD</kbd> <kbd>↑↓←→</kbd> 移动</span><span><kbd>空格</kbd> 投掷</span></div>
+        <span>接近需要该食物的顾客自动交付，投掷命中可更换顾客的需求。</span>
+        <span id="backend-version" class="backend-version" role="status">正在检测后端版本</span>
+    </footer>
+</body>
+</html>
